@@ -170,7 +170,7 @@ externalDocs:
 function swaggerUi(url: URL) {
   const specUrl = url.protocol + "//" + url.host + "/spec.yaml";
 
-  const resourceBase = "https://unpkg.com/swagger-ui-dist@4.1.3/";
+  const resourceBase = "https://unpkg.com/swagger-ui-dist@4.1.3";
   return new Response(
     `
 <!DOCTYPE html>
