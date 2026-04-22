@@ -1,8 +1,6 @@
 #!/usr/bin/env -S deno run --allow-net
 // http://localhost:8000/
 
-import { ConnInfo, serve } from "https://deno.land/std@0.114.0/http/server.ts";
-
 const HEADER = { "content-type": "application/json; charset=utf-8" };
 
 function notFound() {
@@ -22,13 +20,6 @@ async function resolveDns(
     console.log(e);
   }
   return [];
-}
-
-function ip(connInfo: ConnInfo) {
-  const addr = connInfo.remoteAddr as Deno.NetAddr;
-  return new Response(JSON.stringify({ ip: addr.hostname }), {
-    headers: HEADER,
-  });
 }
 
 function request(req: Request) {
@@ -83,18 +74,6 @@ info:
 #- "https"
 #- "http"
 paths:
-  /ip:
-    get:
-      summary: "summary"
-      description: "description"
-      operationId: "ip"
-      produces:
-      - "application/json"
-      responses:
-        "200":
-          description: "successful operation"
-          schema:
-            $ref: "#/definitions/Ip"
   /request:
     get:
       summary: "request"
@@ -235,11 +214,9 @@ function swaggerUi(url: URL) {
   );
 }
 
-async function handler(req: Request, connInfo: ConnInfo) {
+async function handler(req: Request) {
   const url = new URL(req.url);
-  if (url.pathname === "/ip") {
-    return ip(connInfo);
-  } else if (url.pathname === "/dns") {
+if (url.pathname === "/dns") {
     return await dns(url);
   } else if (url.pathname === "/request") {
     return request(req);
@@ -251,5 +228,5 @@ async function handler(req: Request, connInfo: ConnInfo) {
   return notFound();
 }
 
-serve(handler);
+Deno.serve(handler);
 console.log("Listening");
